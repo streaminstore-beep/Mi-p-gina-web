@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StreamStore - Cuentas premium de streaming. VPN incluido en productos seleccionados.">
+    <meta name="theme-color" content="#0f172a">
+    <title>StreamStore - Cuentas Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1574375927938-d5a98e8efe85?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.85), #0f172a);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(96, 165, 250, 0.3);
+            border-color: #60a5fa;
+        }
+        .btn-primary {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(to right, #25D366, #128C7E);
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.5);
+        }
+
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        .modal.modal-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal.modal-inactive {
+            opacity: 0;
+            pointer-events: none;
+        }
+        body.modal-active {
+            overflow: hidden;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-content {
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        .package-glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {            from { box-shadow: 0 0 20px rgba(234, 179, 8, 0.3); }
+            to { box-shadow: 0 0 40px rgba(234, 179, 8, 0.6); }
+        }
+
+        .sold-out-overlay {
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(0, 0, 0, 0.1) 10px,
+                rgba(0, 0, 0, 0.1) 20px
+            );
+        }
+
+        .legal-content {
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        .legal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        .legal-content::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        .legal-content::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        .legal-content::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .legal-section {
+            margin-bottom: 1.5rem;
+        }
+        .legal-section h3 {
+            color: #60a5fa;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .legal-section p, .legal-section li {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            line-height: 1.7;
+        }
+        .legal-section ul {
+            list-style: disc;
+            padding-left: 1.25rem;
+            margin-bottom: 0.75rem;        }
+        .legal-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .price-usd {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+        .price-cup {
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+
+        .payment-method {
+            transition: all 0.3s ease;
+        }
+        .payment-method:hover {
+            transform: scale(1.1);
+        }
+
+        .vpn-badge {
+            background: linear-gradient(to right, #10b981, #059669);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .product-logo {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .payment-icon {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="antialiased"><!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800" role="navigation" aria-label="Menú principal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#inicio" class="flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded flex items-center gap-2">
+                        <img src="logo.png" alt="StreamStore Logo" class="h-10 w-auto">
+                        <span class="text-2xl font-bold gradient-text hidden sm:inline">StreamStore</span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#inicio" class="hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition">Inicio</a>
+                        <a href="#productos" class="hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition">Productos</a>
+                        <a href="#clientes" class="hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition">Clientes</a>
+                        <a href="#contacto" class="hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition">Contacto</a>
+                    </div>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobileMenuButton" class="text-white p-2 hover:text-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" aria-label="Abrir menú" aria-expanded="false">
+                        <i class="fas fa-bars text-2xl" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-900/95 border-t border-slate-800 pb-4">
+            <a href="#inicio" class="block hover:text-blue-400 px-4 py-3 text-sm font-medium transition">Inicio</a>
+            <a href="#productos" class="block hover:text-blue-400 px-4 py-3 text-sm font-medium transition">Productos</a>
+            <a href="#clientes" class="block hover:text-blue-400 px-4 py-3 text-sm font-medium transition">Clientes</a>
+            <a href="#contacto" class="block hover:text-blue-400 px-4 py-3 text-sm font-medium transition">Contacto</a>
+        </div>
+    </nav><!-- Hero Section -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center justify-center pt-16">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-6 tracking-tight leading-tight">
+                Tu Entretenimiento <br>
+                <span class="gradient-text">Sin Límites</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
+                Las mejores plataformas de streaming a precios increíbles. <span class="text-green-400 font-semibold">VPN incluido</span> en productos seleccionados. Entrega inmediata.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#productos" class="btn-primary text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg">
+                    Ver Catálogo
+                </a>
+                <a href="https://wa.me/5354835280" target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg transition flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Contáctanos
+                </a>
+            </div>
+            
+            <div class="mt-12 mb-8">
+                <p class="text-slate-400 text-sm mb-4">Aceptamos múltiples métodos de pago</p>
+                <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+                    <div class="payment-method bg-slate-800/50 backdrop-blur-sm px-4 py-2 rounded-lg border border-slate-700 flex items-center gap-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Transfermovil_logo.png/120px-Transfermovil_logo.png" alt="Transfermóvil" class="payment-icon h-8 w-8">
+                        <span class="text-slate-300 text-sm">Transfermóvil</span>
+                    </div>
+                    <div class="payment-method bg-slate-800/50 backdrop-blur-sm px-4 py-2 rounded-lg border border-slate-700 flex items-center gap-2">
+                        <img src="https://enzona.net/wp-content/uploads/2020/05/logoenzona.png" alt="Enzona" class="payment-icon h-8 w-8">
+                        <span class="text-slate-300 text-sm">Enzona</span>
+                    </div>
+                    <div class="payment-method bg-slate-800/50 backdrop-blur-sm px-4 py-2 rounded-lg border border-slate-700 flex items-center gap-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Zelle_logo.svg/120px-Zelle_logo.svg.png" alt="Zelle" class="payment-icon h-8 w-8">
+                        <span class="text-slate-300 text-sm">Zelle</span>
+                    </div>
+                    <div class="payment-method bg-slate-800/50 backdrop-blur-sm px-4 py-2 rounded-lg border border-slate-700 flex items-center gap-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/120px-PayPal.svg.png" alt="PayPal" class="payment-icon h-8 w-8">
+                        <span class="text-slate-300 text-sm">PayPal</span>
+                    </div>
+                    <div class="payment-method bg-slate-800/50 backdrop-blur-sm px-4 py-2 rounded-lg border border-slate-700 flex items-center gap-2">
+                        <i class="fas fa-credit-card text-orange-400 text-xl" aria-hidden="true"></i>
+                        <span class="text-slate-300 text-sm">Card+</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-slate-400">
+                <div class="flex flex-col items-center p-3">
+                    <i class="fas fa-bolt text-3xl text-yellow-400 mb-2" aria-hidden="true"></i>
+                    <span class="text-sm font-semibold">Entrega Rápida</span>
+                </div>
+                <div class="flex flex-col items-center p-3">
+                    <i class="fas fa-shield-alt text-3xl text-green-400 mb-2" aria-hidden="true"></i>
+                    <span class="text-sm font-semibold">VPN Selectivo</span>
+                </div>
+                <div class="flex flex-col items-center p-3">
+                    <i class="fas fa-headset text-3xl text-blue-400 mb-2" aria-hidden="true"></i>
+                    <span class="text-sm font-semibold">Soporte 12h/día</span>
+                </div>
+                <div class="flex flex-col items-center p-3">
+                    <i class="fas fa-wallet text-3xl text-purple-400 mb-2" aria-hidden="true"></i>
+                    <span class="text-sm font-semibold">Múltiples Pagos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-gradient-to-r from-blue-900/50 to-purple-900/50 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-4">
+                    <div class="text-4xl md:text-5xl font-bold text-blue-400 mb-2">500+</div>
+                    <div class="text-slate-300 text-sm md:text-base">Clientes Satisfechos</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-4xl md:text-5xl font-bold text-green-400 mb-2">1000+</div>
+                    <div class="text-slate-300 text-sm md:text-base">Cuentas Vendidas</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-4xl md:text-5xl font-bold text-purple-400 mb-2">99%</div>
+                    <div class="text-slate-300 text-sm md:text-base">Tasa de Satisfacción</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-4xl md:text-5xl font-bold text-yellow-400 mb-2">12h/7d</div>
+                    <div class="text-slate-300 text-sm md:text-base">Soporte Activo</div>
+                </div>
+            </div>
+        </div>
+    </section><!-- Products Section -->
+    <section id="productos" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Catálogo <span class="text-blue-500">Premium</span></h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Elige tu plataforma favorita. <span class="text-green-400 font-semibold">VPN de pago incluido</span> en Prime Video, HBO Max, Disney+ y Crunchyroll. Garantía de 30 días y soporte técnico.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Paquete Especial (ACTUALIZADO $18 USD) -->
+                <div class="bg-gradient-to-br from-blue-900 via-purple-900 to-slate-900 rounded-2xl p-6 border-2 border-yellow-500/50 card-hover relative overflow-hidden group md:col-span-2 lg:col-span-3 shadow-2xl shadow-purple-900/50 package-glow">
+                    <div class="absolute top-0 left-0 bg-gradient-to-r from-yellow-500 to-orange-500 text-slate-900 text-sm font-black px-6 py-2 rounded-br-2xl z-20 shadow-lg">
+                        <i class="fas fa-fire mr-2" aria-hidden="true"></i>MEJOR OFERTA
+                    </div>
+                    
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-red-600 to-pink-600 text-white text-xs font-bold px-4 py-2 rounded-bl-2xl z-20">
+                        <i class="fas fa-percentage mr-1" aria-hidden="true"></i>11% OFF
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center mt-8">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="bg-yellow-500/20 p-3 rounded-xl">
+                                    <i class="fas fa-box-open text-yellow-400 text-3xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl lg:text-3xl font-bold text-white">Paquete Entretenimiento Total</h3>
+                                    <p class="text-blue-300 text-sm">4 plataformas premium en 1 solo precio</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-slate-900/50 backdrop-blur-sm p-4 rounded-xl border border-orange-600/30 flex items-center gap-3">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Crunchyroll_2024.svg/120px-Crunchyroll_2024.svg.png" alt="Crunchyroll" class="w-12 h-12 object-contain">
+                                    <div>
+                                        <div class="font-bold text-white text-sm">Crunchyroll</div>
+                                        <div class="text-xs text-slate-400">Anime Premium</div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-900/50 backdrop-blur-sm p-4 rounded-xl border border-purple-600/30 flex items-center gap-3">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/HBO_Max_Logo.svg/120px-HBO_Max_Logo.svg.png" alt="HBO Max" class="w-12 h-12 object-contain">
+                                    <div>
+                                        <div class="font-bold text-white text-sm">HBO Max</div>
+                                        <div class="text-xs text-slate-400">Series y Películas</div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-900/50 backdrop-blur-sm p-4 rounded-xl border border-pink-600/30 flex items-center gap-3">                                    <div class="w-12 h-12 bg-gradient-to-br from-pink-600 to-fuchsia-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-wand-magic-sparkles text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-white text-sm">Magic TV</div>
+                                        <div class="text-xs text-slate-400">Canales TV</div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-900/50 backdrop-blur-sm p-4 rounded-xl border border-blue-600/30 flex items-center gap-3">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Prime_Video.png/120px-Prime_Video.png" alt="Prime Video" class="w-12 h-12 object-contain">
+                                    <div>
+                                        <div class="font-bold text-white text-sm">Prime Video</div>
+                                        <div class="text-xs text-slate-400">Originals</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rating-container flex items-center gap-3 mb-4">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-white font-bold">5.0</span>
+                                <span class="text-slate-400 text-sm">(243 clientes)</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/60 backdrop-blur-md rounded-2xl p-6 lg:p-8 border border-white/10 text-center lg:text-left">
+                            <div class="mb-6">
+                                <div class="flex items-center justify-center lg:justify-start gap-3 mb-2">
+                                    <span class="text-slate-400 line-through text-lg lg:text-xl">$20 USD</span>
+                                    <div class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                                        AHORRAS $2
+                                    </div>
+                                </div>
+                                <div class="text-5xl lg:text-6xl font-bold price-usd">
+                                    $18 <span class="text-xl lg:text-2xl text-slate-400">USD</span>
+                                </div>
+                                <p class="price-cup mt-1">también disponible en CUP</p>
+                            </div>
+
+                            <ul class="space-y-3 mb-8 text-left text-sm">
+                                <li class="flex items-start gap-3 text-slate-300">
+                                    <i class="fas fa-check-circle text-green-400 mt-0.5"></i>
+                                    <span>4 cuentas premium independientes</span>
+                                </li>                                <li class="flex items-start gap-3 text-slate-300">
+                                    <i class="fas fa-check-circle text-green-400 mt-0.5"></i>
+                                    <span>Garantía de 30 días en todas</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300">
+                                    <i class="fas fa-check-circle text-green-400 mt-0.5"></i>
+                                    <span>Entrega inmediata después del pago</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300">
+                                    <i class="fas fa-check-circle text-green-400 mt-0.5"></i>
+                                    <span>Soporte técnico prioritario 12h/día</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-slate-300">
+                                    <i class="fas fa-check-circle text-green-400 mt-0.5"></i>
+                                    <span>Actualizaciones automáticas incluidas</span>
+                                </li>
+                            </ul>
+
+                            <a href="https://wa.me/5354835280?text=Hola!%20👋%20Me%20interesa%20el%20*Paquete%20Entretenimiento%20Total*.%20¿Me%20puedes%20dar%20más%20información%20y%20precios?" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="w-full btn-whatsapp text-white font-bold py-4 rounded-xl transition flex items-center justify-center gap-3 text-lg">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                                <span>Contactar por WhatsApp</span>
+                            </a>
+                            
+                            <p class="text-slate-400 text-xs mt-4 flex items-center justify-center lg:justify-start gap-2">
+                                <i class="fas fa-shield-alt text-green-400"></i>
+                                Compra 100% segura garantizada
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disney+ (ACTUALIZADO $6 USD - CON VPN) -->
+                <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 vpn-badge">
+                        <i class="fas fa-shield-virus"></i> VPN Incluido
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/120px-Disney%2B_logo.svg.png" alt="Disney+" class="product-logo">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Disney+ Premium</h3>
+                            <p class="text-slate-400 text-sm">4K • Marvel, Star Wars, Pixar</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 rounded-xl p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">                            <span class="text-slate-400 line-through">$7 USD</span>
+                            <div>
+                                <span class="price-usd text-lg">$6</span>
+                                <span class="text-slate-400 text-sm"> USD</span>
+                            </div>
+                        </div>
+                        <p class="price-cup">disponible en CUP también</p>
+                    </div>
+                    
+                    <ul class="space-y-2 mb-6 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Contenido exclusivo</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-shield-virus text-green-400"></i> <strong>VPN incluido</strong></li>
+                        <li class="flex items-center gap-2"><i class="fas fa-mobile-alt text-green-400"></i> Para 1 dispositivo</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Garantía 30 días</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/5354835280?text=Hola!%20👋%20Me%20interesa%20*Disney+%20Premium*.%20¿Me%20puedes%20dar%20más%20información%20y%20precios?" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full btn-whatsapp text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Contactar por WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Crunchyroll (ACTUALIZADO $5 USD - CON VPN) -->
+                <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 vpn-badge">
+                        <i class="fas fa-shield-virus"></i> VPN Incluido
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Crunchyroll_2024.svg/120px-Crunchyroll_2024.svg.png" alt="Crunchyroll" class="product-logo">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Crunchyroll Premium</h3>
+                            <p class="text-slate-400 text-sm">Simulcast • Sin anuncios</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 rounded-xl p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 line-through">$6 USD</span>
+                            <div>
+                                <span class="price-usd text-lg">$5</span>
+                                <span class="text-slate-400 text-sm"> USD</span>
+                            </div>
+                        </div>
+                        <p class="price-cup">disponible en CUP también</p>
+                    </div>
+                                        <ul class="space-y-2 mb-6 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Estrenos 1h después de Japón</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-shield-virus text-green-400"></i> <strong>VPN incluido</strong></li>
+                        <li class="flex items-center gap-2"><i class="fas fa-mobile-alt text-green-400"></i> Para 1 dispositivo</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Garantía 30 días</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/5354835280?text=Hola!%20👋%20Me%20interesa%20*Crunchyroll%20Premium*.%20¿Me%20puedes%20dar%20más%20información%20y%20precios?" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full btn-whatsapp text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Contactar por WhatsApp</span>
+                    </a>
+                </div><!-- Prime Video (ACTUALIZADO $5 USD - CON VPN) -->
+                <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 vpn-badge">
+                        <i class="fas fa-shield-virus"></i> VPN Incluido
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Prime_Video.png/120px-Prime_Video.png" alt="Prime Video" class="product-logo">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Prime Video</h3>
+                            <p class="text-slate-400 text-sm">4K • Series originales</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 rounded-xl p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 line-through">$6 USD</span>
+                            <div>
+                                <span class="price-usd text-lg">$5</span>
+                                <span class="text-slate-400 text-sm"> USD</span>
+                            </div>
+                        </div>
+                        <p class="price-cup">disponible en CUP también</p>
+                    </div>
+                    
+                    <ul class="space-y-2 mb-6 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Amazon Originals</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-shield-virus text-green-400"></i> <strong>VPN incluido</strong></li>
+                        <li class="flex items-center gap-2"><i class="fas fa-mobile-alt text-green-400"></i> Para 1 dispositivo</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Garantía 30 días</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/5354835280?text=Hola!%20👋%20Me%20interesa%20*Prime%20Video*.%20¿Me%20puedes%20dar%20más%20información%20y%20precios?" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full btn-whatsapp text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Contactar por WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- HBO Max (ACTUALIZADO $5 USD - CON VPN) -->
+                <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 vpn-badge">
+                        <i class="fas fa-shield-virus"></i> VPN Incluido
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/HBO_Max_Logo.svg/120px-HBO_Max_Logo.svg.png" alt="HBO Max" class="product-logo">
+                        <div>                            <h3 class="text-xl font-bold text-white">HBO Max</h3>
+                            <p class="text-slate-400 text-sm">4K • HBO, Warner, DC</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 rounded-xl p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 line-through">$6 USD</span>
+                            <div>
+                                <span class="price-usd text-lg">$5</span>
+                                <span class="text-slate-400 text-sm"> USD</span>
+                            </div>
+                        </div>
+                        <p class="price-cup">disponible en CUP también</p>
+                    </div>
+                    
+                    <ul class="space-y-2 mb-6 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Series HBO exclusivas</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-shield-virus text-green-400"></i> <strong>VPN incluido</strong></li>
+                        <li class="flex items-center gap-2"><i class="fas fa-mobile-alt text-green-400"></i> Para 1 dispositivo</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Garantía 30 días</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/5354835280?text=Hola!%20👋%20Me%20interesa%20*HBO%20Max*.%20¿Me%20puedes%20dar%20más%20información%20y%20precios?" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full btn-whatsapp text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Contactar por WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Apple TV+ (ACTUALIZADO $5 USD - SIN VPN) -->
+                <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-gradient-to-r from-gray-700 to-gray-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg z-10">
+                        <i class="fas fa-star mr-1"></i>ORIGINALS
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Apple_TV%2B_logo.svg/120px-Apple_TV%2B_logo.svg.png" alt="Apple TV+" class="product-logo">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Apple TV+</h3>
+                            <p class="text-slate-400 text-sm">4K • Apple Originals</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 rounded-xl p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 line-through">$6 USD</span>
+                            <div>                                <span class="price-usd text-lg">$5</span>
+                                <span class="text-slate-400 text-sm"> USD</span>
+                            </div>
+                        </div>
+                        <p class="price-cup">disponible en CUP también</p>
+                    </div>
+                    
+                    <ul class="space-y-2 mb-6 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Apple Originals</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-mobile-alt text-green-400"></i> Para 1 dispositivo</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Garantía 30 días</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/5354835280?text=Hola!%20👋%20Me%20interesa%20*Apple%20TV+*.%20¿Me%20puedes%20dar%20más%20información%20y%20precios?" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full btn-whatsapp text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Contactar por WhatsApp</span>
+                    </a>
+                </div><!-- Plex (ACTUALIZADO $5 USD - SIN VPN) -->
+                <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg z-10">
+                        <i class="fas fa-tags mr-1"></i>ECONÓMICO
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Plex_logo.svg/120px-Plex_logo.svg.png" alt="Plex" class="product-logo">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Plex Pass</h3>
+                            <p class="text-slate-400 text-sm">Streaming personal</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 rounded-xl p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 line-through">$6 USD</span>
+                            <div>
+                                <span class="price-usd text-lg">$5</span>
+                                <span class="text-slate-400 text-sm"> USD</span>
+                            </div>
+                        </div>
+                        <p class="price-cup">disponible en CUP también</p>
+                    </div>
+                    
+                    <ul class="space-y-2 mb-6 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Biblioteca personal</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-mobile-alt text-green-400"></i> Para 1 dispositivo</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Garantía 30 días</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/5354835280?text=Hola!%20👋%20Me%20interesa%20*Plex%20Pass*.%20¿Me%20puedes%20dar%20más%20información%20y%20precios?" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full btn-whatsapp text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Contactar por WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Flujo TV (ACTUALIZADO $6 USD - SIN VPN) -->
+                <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-gradient-to-r from-red-600 to-pink-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg z-10">
+                        <i class="fas fa-tv mr-1"></i>EN VIVO
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-600 to-pink-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i class="fas fa-broadcast-tower text-white text-3xl"></i>
+                        </div>                        <div>
+                            <h3 class="text-xl font-bold text-white">Flujo TV</h3>
+                            <p class="text-slate-400 text-sm">Canales en vivo • Deportes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 rounded-xl p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 line-through">$7 USD</span>
+                            <div>
+                                <span class="price-usd text-lg">$6</span>
+                                <span class="text-slate-400 text-sm"> USD</span>
+                            </div>
+                        </div>
+                        <p class="price-cup">disponible en CUP también</p>
+                    </div>
+                    
+                    <ul class="space-y-2 mb-6 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Canales nacionales e internacionales</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-futbol text-green-400"></i> Deportes en vivo</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-mobile-alt text-green-400"></i> Para 1 dispositivo</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Garantía 30 días</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/5354835280?text=Hola!%20👋%20Me%20interesa%20*Flujo%20TV*.%20¿Me%20puedes%20dar%20más%20información%20y%20precios?" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full btn-whatsapp text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Contactar por WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- StellaTV (ACTUALIZADO $5 USD - SIN VPN) -->
+                <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg z-10">
+                        <i class="fas fa-star mr-1"></i>POPULAR
+                    </div>
+                    
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-600 to-blue-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i class="fas fa-satellite-dish text-white text-3xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">StellaTV</h3>
+                            <p class="text-slate-400 text-sm">Canales premium • Películas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 rounded-xl p-4 mb-4">                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 line-through">$6 USD</span>
+                            <div>
+                                <span class="price-usd text-lg">$5</span>
+                                <span class="text-slate-400 text-sm"> USD</span>
+                            </div>
+                        </div>
+                        <p class="price-cup">disponible en CUP también</p>
+                    </div>
+                    
+                    <ul class="space-y-2 mb-6 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Canales premium incluidos</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-film text-green-400"></i> Películas y series</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-mobile-alt text-green-400"></i> Para 1 dispositivo</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Garantía 30 días</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/5354835280?text=Hola!%20👋%20Me%20interesa%20*StellaTV*.%20¿Me%20puedes%20dar%20más%20información%20y%20precios?" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full btn-whatsapp text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Contactar por WhatsApp</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section><!-- Testimonials Section -->
+    <section id="clientes" class="py-20 bg-gradient-to-b from-slate-900 to-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Lo que dicen nuestros <span class="text-blue-500">clientes</span></h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Historias reales de personas que disfrutan de StreamStore</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 mb-4 italic">"Compré el paquete total y llegó en menos de 5 minutos. ¡Increíble! El soporte me ayudó a configurar todo."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center font-bold text-white">MC</div>
+                        <div>
+                            <div class="font-semibold text-white">María C.</div>
+                            <div class="text-xs text-slate-400">Cliente desde 2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 mb-4 italic">"La mejor inversión. El VPN incluido en HBO y Disney es un plus enorme. 100% recomendado."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center font-bold text-white">JR</div>
+                        <div>
+                            <div class="font-semibold text-white">José R.</div>
+                            <div class="text-xs text-slate-400">Cliente desde 2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 mb-4 italic">"Tuve un problema y me lo resolvieron rápido. El soporte responde en minutos. ¡Gracias!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-pink-500 to-rose-600 rounded-full flex items-center justify-center font-bold text-white">AL</div>
+                        <div>
+                            <div class="font-semibold text-white">Ana L.</div>
+                            <div class="text-xs text-slate-400">Cliente desde 2023</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-20 bg-slate-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">¿Listo para comenzar?</h2>
+            <p class="text-slate-400 mb-8 max-w-2xl mx-auto">Escríbenos por WhatsApp y recibe tu cuenta premium en minutos. Aceptamos múltiples formas de pago. VPN incluido en productos seleccionados.</p>
+            
+            <div class="mb-8">
+                <p class="text-slate-300 font-semibold mb-4">Métodos de pago aceptados</p>
+                <div class="flex flex-wrap justify-center items-center gap-4">
+                    <div class="bg-slate-800/80 backdrop-blur-sm px-5 py-3 rounded-xl border border-slate-700 payment-method flex flex-col items-center gap-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Transfermovil_logo.png/120px-Transfermovil_logo.png" alt="Transfermóvil" class="payment-icon h-10 w-10">
+                        <p class="text-slate-300 text-sm font-medium">Transfermóvil</p>
+                    </div>
+                    <div class="bg-slate-800/80 backdrop-blur-sm px-5 py-3 rounded-xl border border-slate-700 payment-method flex flex-col items-center gap-2">
+                        <img src="https://enzona.net/wp-content/uploads/2020/05/logoenzona.png" alt="Enzona" class="payment-icon h-10 w-10">
+                        <p class="text-slate-300 text-sm font-medium">Enzona</p>
+                    </div>
+                    <div class="bg-slate-800/80 backdrop-blur-sm px-5 py-3 rounded-xl border border-slate-700 payment-method flex flex-col items-center gap-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Zelle_logo.svg/120px-Zelle_logo.svg.png" alt="Zelle" class="payment-icon h-10 w-10">
+                        <p class="text-slate-300 text-sm font-medium">Zelle</p>
+                    </div>
+                    <div class="bg-slate-800/80 backdrop-blur-sm px-5 py-3 rounded-xl border border-slate-700 payment-method flex flex-col items-center gap-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/120px-PayPal.svg.png" alt="PayPal" class="payment-icon h-10 w-10">
+                        <p class="text-slate-300 text-sm font-medium">PayPal</p>
+                    </div>
+                    <div class="bg-slate-800/80 backdrop-blur-sm px-5 py-3 rounded-xl border border-slate-700 payment-method flex flex-col items-center gap-2">
+                        <i class="fas fa-credit-card text-orange-400 text-2xl"></i>
+                        <p class="text-slate-300 text-sm font-medium">Card+</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/5354835280" target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg transition flex items-center justify-center gap-3">                    <i class="fab fa-whatsapp text-2xl"></i>
+                    <span>Enviar mensaje</span>
+                </a>
+                <a href="#productos" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg transition">
+                    Ver productos primero
+                </a>
+            </div>
+
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 text-slate-400 text-sm">
+                <div class="flex flex-col items-center gap-2">
+                    <i class="fas fa-clock text-blue-400 text-xl"></i>
+                    <span>Respuesta en < 15 min</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <i class="fas fa-lock text-green-400 text-xl"></i>
+                    <span>Pagos 100% seguros</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <i class="fas fa-undo text-purple-400 text-xl"></i>
+                    <span>Garantía de reembolso</span>
+                </div>
+            </div>
+        </div>
+    </section><!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <img src="logo.png" alt="StreamStore Logo" class="h-12 w-auto mb-3">
+                    <p class="text-slate-400 mt-4 text-sm">Tu tienda de confianza para cuentas premium de streaming. Calidad, garantía y soporte real.</p>
+                    <div class="mt-4 flex flex-wrap justify-center md:justify-start gap-2">
+                        <i class="fas fa-mobile-alt text-blue-400" title="Transfermóvil"></i>
+                        <i class="fas fa-qrcode text-green-400 mx-2" title="Enzona"></i>
+                        <i class="fas fa-university text-purple-400" title="Zelle"></i>
+                        <i class="fab fa-paypal text-blue-400 mx-2" title="PayPal"></i>
+                        <i class="fas fa-credit-card text-orange-400" title="Card+"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Enlaces</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#inicio" class="hover:text-blue-400 transition">Inicio</a></li>
+                        <li><a href="#productos" class="hover:text-blue-400 transition">Productos</a></li>
+                        <li><a href="#clientes" class="hover:text-blue-400 transition">Testimonios</a></li>
+                        <li><a href="#contacto" class="hover:text-blue-400 transition">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><button onclick="openLegalModal('terminos')" class="hover:text-blue-400 transition cursor-pointer">Términos y Condiciones</button></li>
+                        <li><button onclick="openLegalModal('privacidad')" class="hover:text-blue-400 transition cursor-pointer">Política de Privacidad</button></li>
+                        <li><button onclick="openLegalModal('reembolso')" class="hover:text-blue-400 transition cursor-pointer">Política de Reembolso</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-500 text-sm">
+                <p>&copy; 2024 StreamStore. Todos los derechos reservados.</p>
+                <p class="mt-2 text-xs">Este sitio no está afiliado con Netflix, Disney+, Amazon, HBO, Apple, Plex o ninguna otra plataforma mencionada.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Legal Modals -->
+    <div id="legalModalTerminos" class="modal modal-inactive fixed inset-0 z-[70] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeLegalModal('terminos')"></div>
+        <div class="modal-content relative bg-slate-800 rounded-2xl p-6 sm:p-8 max-w-2xl w-full border border-slate-700 shadow-2xl max-h-[90vh] flex flex-col">
+            <button onclick="closeLegalModal('terminos')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition p-1">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <div class="mb-6 pb-4 border-b border-slate-700">
+                <h3 class="text-2xl font-bold text-white">Términos y Condiciones</h3>                <p class="text-slate-400 text-sm">Última actualización: Enero 2024</p>
+            </div>
+
+            <div class="legal-content flex-1 pr-2 overflow-y-auto">
+                <div class="legal-section">
+                    <h3>1. Aceptación de los Términos</h3>
+                    <p>Al realizar una compra en StreamStore, aceptas automáticamente estos términos y condiciones.</p>
+                </div>
+                <div class="legal-section">
+                    <h3>2. Descripción del Servicio</h3>
+                    <p>StreamStore vende acceso a cuentas premium de plataformas de streaming. VPN incluido solo en Prime Video, HBO Max, Disney+ y Crunchyroll.</p>
+                </div>
+                <div class="legal-section">
+                    <h3>3. Precios y Pagos</h3>
+                    <ul>
+                        <li>Precios disponibles en USD y CUP</li>
+                        <li>Métodos de pago: Transfermóvil, Enzona, Zelle, PayPal, Card+</li>
+                        <li>Una vez confirmado el pago, no hay cancelaciones</li>
+                    </ul>
+                </div>
+                <div class="legal-section">
+                    <h3>4. Entrega</h3>
+                    <ul>
+                        <li>Credenciales por WhatsApp</li>
+                        <li>Entrega en 5-30 minutos</li>
+                    </ul>
+                </div>
+                <div class="legal-section">
+                    <h3>5. VPN Incluido</h3>
+                    <ul>
+                        <li>VPN de pago incluido SOLO en: Prime Video, HBO Max, Disney+, Crunchyroll</li>
+                        <li>Soporte técnico para configuración del VPN</li>
+                    </ul>
+                </div>
+                <div class="legal-section">
+                    <h3>6. Contacto</h3>
+                    <p>WhatsApp: +53 54835280</p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-700 text-center">
+                <button onclick="closeLegalModal('terminos')" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold py-3 px-6 rounded-xl transition">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="legalModalPrivacidad" class="modal modal-inactive fixed inset-0 z-[70] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeLegalModal('privacidad')"></div>
+        <div class="modal-content relative bg-slate-800 rounded-2xl p-6 sm:p-8 max-w-2xl w-full border border-slate-700 shadow-2xl max-h-[90vh] flex flex-col">
+            <button onclick="closeLegalModal('privacidad')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition p-1">                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <div class="mb-6 pb-4 border-b border-slate-700">
+                <h3 class="text-2xl font-bold text-white">Política de Privacidad</h3>
+            </div>
+
+            <div class="legal-content flex-1 pr-2 overflow-y-auto">
+                <div class="legal-section">
+                    <h3>1. Información que Recopilamos</h3>
+                    <ul>
+                        <li>Número de WhatsApp</li>
+                        <li>Nombre (opcional)</li>
+                        <li>Comprobante de pago</li>
+                    </ul>
+                </div>
+                <div class="legal-section">
+                    <h3>2. Uso de la Información</h3>
+                    <ul>
+                        <li>Procesar compras</li>
+                        <li>Brindar soporte</li>
+                    </ul>
+                </div>
+                <div class="legal-section">
+                    <h3>3. Protección de Datos</h3>
+                    <ul>
+                        <li>Almacenamiento seguro</li>
+                        <li>No compartimos con terceros</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-700 text-center">
+                <button onclick="closeLegalModal('privacidad')" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold py-3 px-6 rounded-xl transition">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="legalModalReembolso" class="modal modal-inactive fixed inset-0 z-[70] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeLegalModal('reembolso')"></div>
+        <div class="modal-content relative bg-slate-800 rounded-2xl p-6 sm:p-8 max-w-2xl w-full border border-slate-700 shadow-2xl max-h-[90vh] flex flex-col">
+            <button onclick="closeLegalModal('reembolso')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition p-1">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <div class="mb-6 pb-4 border-b border-slate-700">
+                <h3 class="text-2xl font-bold text-white">Política de Reembolso</h3>
+            </div>
+
+            <div class="legal-content flex-1 pr-2 overflow-y-auto">                <div class="legal-section">
+                    <h3>1. Período de Garantía</h3>
+                    <ul>
+                        <li>30 días desde la compra</li>
+                    </ul>
+                </div>
+                <div class="legal-section">
+                    <h3>2. Qué Cubre</h3>
+                    <ul>
+                        <li>Cuenta no funciona</li>
+                        <li>Contraseña cambiada sin consentimiento</li>
+                    </ul>
+                </div>
+                <div class="legal-section">
+                    <h3>3. Proceso</h3>
+                    <ul>
+                        <li>Contactar por WhatsApp</li>
+                        <li>Solución en 24 horas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-700 text-center">
+                <button onclick="closeLegalModal('reembolso')" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold py-3 px-6 rounded-xl transition">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Legal Modal Functions
+        function openLegalModal(type) {
+            const legalModal = document.getElementById('legalModal' + type.charAt(0).toUpperCase() + type.slice(1));
+            if (!legalModal) return;
+            legalModal.classList.remove('modal-inactive');
+            legalModal.classList.add('modal-active');
+            document.body.classList.add('modal-active');
+        }        
+        function closeLegalModal(type) {
+            const legalModal = document.getElementById('legalModal' + type.charAt(0).toUpperCase() + type.slice(1));
+            if (!legalModal) return;
+            legalModal.classList.remove('modal-active');
+            legalModal.classList.add('modal-inactive');
+            document.body.classList.remove('modal-active');
+        }
+        
+        // Close modals with ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['terminos', 'privacidad', 'reembolso'].forEach(type => {
+                    const legalModal = document.getElementById('legalModal' + type.charAt(0).toUpperCase() + type.slice(1));
+                    if (legalModal && !legalModal.classList.contains('modal-inactive')) {
+                        closeLegalModal(type);
+                    }
+                });
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
